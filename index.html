@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damir&Nilufar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#fdf8f6;
+    color:#444;
+    overflow-x:hidden;
+}
+#status{
+    padding: 16px;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    color: #707070;
+    font-size: 16px;
+}
+.maps iframe{
+    width: 100%;
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1800&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+}
+
+.overlay{
+    text-align:center;
+    color:white;
+    animation:fade 2s;
+}
+
+.overlay h1{
+    font-family:"Great Vibes";
+    font-size:95px;
+    font-weight:400;
+}
+
+.overlay h2{
+    font-size:28px;
+    font-weight:300;
+    margin:15px 0;
+    letter-spacing:4px;
+}
+
+.overlay p{
+    margin-top:20px;
+    font-size:22px;
+}
+
+.btn{
+    margin-top:40px;
+    display:inline-block;
+    padding:16px 45px;
+    border:2px solid white;
+    color:white;
+    text-decoration:none;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:white;
+    color:#444;
+}
+
+/* ---------- sections ---------- */
+
+section{
+    padding:100px 10%;
+}
+
+.title{
+    font-family:Great Vibes;
+    font-size:70px;
+    text-align:center;
+    color:#b77a7a;
+    margin-bottom:60px;
+}
+
+.story{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    transition:.5s;
+    opacity:0;
+    transform:translateY(60px);
+}
+
+.card.show{
+    opacity:1;
+    transform:none;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:24px;
+    color:#b77a7a;
+}
+
+.card p{
+    line-height:1.8;
+}
+
+/* invitation */
+
+.invitation{
+
+    background:#fff;
+
+    text-align:center;
+
+}
+
+.box{
+
+    max-width:850px;
+
+    margin:auto;
+
+    padding:60px;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 50px rgba(0,0,0,.08);
+
+}
+
+.box h2{
+
+    font-family:Great Vibes;
+
+    font-size:65px;
+
+    color:#b77a7a;
+
+    margin-bottom:30px;
+
+}
+
+.box p{
+
+    font-size:22px;
+
+    line-height:2;
+
+}
+
+.info{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin-top:60px;
+
+}
+
+.item{
+
+    padding:30px;
+
+    background:#faf7f5;
+
+    border-radius:15px;
+
+    transition:.4s;
+
+}
+
+.item:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.item h4{
+
+    margin-bottom:12px;
+
+    color:#b77a7a;
+
+}
+
+/* timer */
+
+.timer{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+flex-wrap:wrap;
+
+margin-top:50px;
+
+}
+
+.time{
+
+width:120px;
+
+height:120px;
+
+border-radius:20px;
+
+background:white;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.time span:first-child{
+
+font-size:42px;
+
+font-weight:bold;
+
+color:#b77a7a;
+
+}
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+}
+
+.gallery img{
+
+width:100%;
+
+height:300px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+transition:.5s;
+
+cursor:pointer;
+
+}
+
+.rsvp{
+    background:#fffaf8;
+}
+
+form{
+
+max-width:500px;
+
+margin:auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+input,textarea{
+
+padding:16px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:17px;
+
+}
+
+button{
+
+padding:18px;
+
+border:none;
+
+background:#b77a7a;
+
+color:white;
+
+font-size:18px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+background:#9f6666;
+
+}
+
+footer{
+
+padding:60px;
+
+text-align:center;
+
+background:#b77a7a;
+
+color:white;
+
+font-size:20px;
+
+}
+
+/* petals */
+
+canvas{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+pointer-events:none;
+
+z-index:999;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.overlay h1{
+
+font-size:60px;
+
+}
+
+.title{
+
+font-size:50px;
+
+}
+
+.box{
+
+padding:35px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<section class="hero">
+
+<div class="overlay">
+
+<h1>Дамир & Нилуфар</h1>
+
+<h2>25 июль 2026</h2>
+
+<p>Приглашаем Вас разделить с нами самый счастливый день нашей жизни</p>
+
+<a href="#story" class="btn">Открыть приглашение</a>
+
+</div>
+
+</section>
+
+<section id="story">
+
+<h2 class="title">Наша история</h2>
+
+<div class="story">
+
+<div class="card">
+
+<h3>💖 Первая встреча</h3>
+
+<p>Именно тогда началась наша удивительная история любви.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌸 Первое свидание</h3>
+
+<p>День, который мы вспоминаем с улыбкой и теплом.</p>
+
+</div>
+
+<div class="card">
+
+<h3>💍 Предложение</h3>
+
+<p>Момент, который изменил нашу жизнь навсегда.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="invitation">
+
+<div class="box">
+
+<h2>Приглашение</h2>
+
+<p>
+
+Мы будем счастливы видеть Вас рядом в самый важный день нашей жизни.
+
+</p>
+
+<div class="info">
+
+<div class="item">
+
+<h4>📅 Дата</h4>
+
+25 июль 2026
+
+</div>
+
+<div class="item">
+
+<h4>⏰ Время</h4>
+
+18:00
+
+</div>
+
+<div class="item">
+
+<h4>📍 Место</h4>
+
+Ресторан Самир
+
+</div>
+
+</div>
+
+<div class="timer">
+
+<div class="time">
+
+<span id="days">0</span>
+
+<span>Дней</span>
+
+</div>
+
+<div class="time">
+
+<span id="hours">0</span>
+
+<span>Часов</span>
+
+</div>
+
+<div class="time">
+
+<span id="minutes">0</span>
+
+<span>Минут</span>
+
+</div>
+
+<div class="time">
+
+<span id="seconds">0</span>
+
+<span>Секунд</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section>
+
+    <h2 class="title">Наши счастливые моменты</h2>
+    
+    <div class="gallery">
+    
+    <img src="/1.jpg" alt="">
+    <img src="/2.jpg" alt="">
+    <img src="/3.jpg" alt="">
+    
+    </div>
+    
+    </section>
+    
+    <section class="maps">
+        <h2 class="title">Место проведения</h2>
+        <iframe class="iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2609.311007483111!2d59.60922967551402!3d42.477538327672306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41dd9b00696fb233%3A0x57ae555daf71edc2!2sSamir!5e1!3m2!1sru!2s!4v1782149795193!5m2!1sru!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section class="section">
+        <form id="rsvp">
+            <input id="name" placeholder="Ваше имя" required>
+            <input id="number" placeholder="Ваш номер" required>
+        
+            <select id="status" required>
+                <option>Буду присутствовать</option>
+                <option>Не смогу прийти</option>
+            </select>
+        
+            <textarea id="wish" placeholder="Пожелание"></textarea>
+        
+            <button type="submit">Отправить</button>
+        </form>
+    <p id="msg" style="text-align:center;margin-top:15px"></p>
+    </section>
+    
+    <footer>
+    
+    ❤️ Спасибо, что разделите этот день вместе с нами ❤️
+    
+    </footer>
+    
+<script>
+    const env=document.getElementById('envelope');
+    const TOKEN = "8868422142:AAHCI7vlmyKQCIzwGNAFU-PXloV79BPqSXk";
+    const CHAT_ID = "1101832520";
+    document.getElementById("rsvp").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const number = document.getElementById("number").value;
+    const status = document.getElementById("status").value;
+    const wish = document.getElementById("wish").value;
+
+    const text = `
+🎉 Новый день
+
+👤 Имя: ${name}
+      : ${number}
+📌 Статус: ${status}
+💌 Пожелание: ${wish || "Нет"}
+`;
+
+    try {
+        await fetch(`https://api.telegram.org/bot8868422142:AAHCI7vlmyKQCIzwGNAFU-PXloV79BPqSXk/sendMessage`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: text
+            })
+        });
+
+        document.getElementById("msg").textContent =
+            "Спасибо! Ответ отправлен.";
+        e.target.reset();
+
+    } catch (error) {
+        document.getElementById("msg").textContent =
+            "Ошибка отправки.";
+    }
+});
+
+    
+    // ---------- Таймер ----------
+    
+    const wedding=new Date("2026-07-25T18:00:00").getTime();
+    
+    function timer(){
+    
+    const now=new Date().getTime();
+    
+    const diff=wedding-now;
+    
+    if(diff<=0)return;
+        days.innerHTML=Math.floor(diff/86400000);
+        hours.innerHTML=Math.floor(diff%86400000/3600000);
+        minutes.innerHTML=Math.floor(diff%3600000/60000);
+        seconds.innerHTML=Math.floor(diff%60000/1000);
+    }
+    timer();
+    setInterval(timer,1000);
+    
+    // ---------- Плавкое появление ----------
+    
+    const observer=new IntersectionObserver(entries=>{
+    
+    entries.forEach(entry=>{
+    
+    if(entry.isIntersecting){
+    
+    entry.target.classList.add("show");
+    
+    }
+    
+    });
+    
+    },{threshold:.2});
+    
+    document.querySelectorAll(".card").forEach(el=>observer.observe(el));
+    
+    // ---------- Canvas Лепестки ----------
+    
+    const canvas=document.getElementById("canvas");
+    
+    const ctx=canvas.getContext("2d");
+    
+    function resize(){
+    
+    canvas.width=innerWidth;
+    
+    canvas.height=innerHeight;
+    
+    }
+    
+    resize();
+    
+    window.addEventListener("resize",resize);
+    
+    class Petal{
+    
+    constructor(){
+    
+    this.reset();
+    
+    }
+    
+    reset(){
+    
+    this.x=Math.random()*canvas.width;
+    
+    this.y=Math.random()*-canvas.height;
+    
+    this.size=8+Math.random()*10;
+    
+    this.speed=1+Math.random()*2;
+    
+    this.swing=Math.random()*2;
+    
+    this.angle=Math.random()*6.28;
+    
+    this.rotate=Math.random()*0.05;
+    
+    }
+    
+    draw(){
+    
+    ctx.save();
+    
+    ctx.translate(this.x,this.y);
+    
+    ctx.rotate(this.angle);
+    
+    ctx.fillStyle="rgba(255,183,197,.9)";
+    
+    ctx.beginPath();
+    
+    ctx.ellipse(0,0,this.size,this.size*0.6,0,0,Math.PI*2);
+    
+    ctx.fill();
+    
+    ctx.restore();
+    
+    }
+    
+    update(){
+    
+    this.y+=this.speed;
+    
+    this.x+=Math.sin(this.angle)*this.swing;
+    
+    this.angle+=this.rotate;
+    
+    if(this.y>canvas.height+20){
+    
+    this.reset();
+    
+    }
+    
+    this.draw();
+    
+    }
+    
+    }
+    
+    const petals=[];
+    
+    for(let i=0;i<70;i++){
+    
+    petals.push(new Petal());
+    
+    }
+    
+    function animate(){
+    
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    
+    petals.forEach(p=>p.update());
+    
+    requestAnimationFrame(animate);
+    
+    }
+    
+    animate();
+    
+    // ---------- Галерея ----------
+    
+    document.querySelectorAll(".gallery img").forEach(img=>{
+    
+    img.addEventListener("click",()=>{
+    
+    const bg=document.createElement("div");
+    
+    bg.style.position="fixed";
+    
+    bg.style.left="0";
+    
+    bg.style.top="0";
+    
+    bg.style.width="100%";
+    
+    bg.style.height="100%";
+    
+    bg.style.background="rgba(0,0,0,.9)";
+    
+    bg.style.display="flex";
+    
+    bg.style.alignItems="center";
+    
+    bg.style.justifyContent="center";
+    
+    bg.style.cursor="zoom-out";
+    
+    bg.style.zIndex="9999";
+    
+    const photo=document.createElement("img");
+    
+    photo.src=img.src;
+    
+    photo.style.maxWidth="90%";
+    
+    photo.style.maxHeight="90%";
+    
+    photo.style.borderRadius="20px";
+    
+    photo.style.boxShadow="0 20px 60px rgba(0,0,0,.5)";
+    
+    bg.appendChild(photo);
+    
+    bg.onclick=()=>bg.remove();
+    
+    document.body.appendChild(bg);
+    
+    });
+    
+    });
+    
+    // ---------- Форма ----------
+    
+    
+    
+    
+    // ---------- Плавный параллакс ----------
+    
+    window.addEventListener("scroll",()=>{
+    
+    const hero=document.querySelector(".hero");
+    
+    hero.style.backgroundPositionY=window.scrollY*0.4+"px";
+    
+    });
+    
+    // ---------- Появление Hero ----------
+    
+    window.onload=()=>{
+    
+    document.querySelector(".overlay").style.opacity="1";
+    
+    };
+    
+    </script>
+    
+    </body>
+    </html>
